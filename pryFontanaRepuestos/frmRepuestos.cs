@@ -22,7 +22,27 @@ namespace pryFontanaRepuestos
         }
 
         private void btnCargar_Click(object sender, EventArgs e)
-        { 
+        {
+            cargar = false;
+            recorrer = 0;
+            while (recorrer <= indice && cargar == false)
+            {
+                if (indice != 0 && vecIdRepuesto[recorrer] == vecIdRepuesto[indice])
+                {
+                    MessageBox.Show("Ya se encuentra el Id dentro de los datos");
+                }
+                else
+                {
+                    vecMarca[indice] = cboMarca.Text;
+                    vecOrigen[indice] = cboOrigen.Text;
+                    //vecPrecio[indice] = mtbPrecio.Text;
+                    vecIdRepuesto[indice] = numId.Value;
+                    vecDescripcion = new string[100];
+                    indice++;
+                }
+
+                recorrer++;
+            }
         }
 
         private void cboMarca_SelectedIndexChanged(object sender, EventArgs e)
