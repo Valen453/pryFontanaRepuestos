@@ -50,10 +50,6 @@ namespace pryFontanaRepuestos
             cboMarcaMostrar.Items.Add("R (Renault)");
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void txtNumero_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -96,7 +92,7 @@ namespace pryFontanaRepuestos
             {
                 vecMarca[indice] = cboMarca.Text;
                 vecOrigen[indice] = cboOrigen.Text;
-                //vecPrecio[indice] = mtbPrecio.Text;
+                vecPrecio[indice] = mtbPrecio.Text;
                 vecIdRepuesto[indice] = txtCodigo.Text;
                 vecDescripcion[indice] = rtbDescripcion.Text;
                 indice++;

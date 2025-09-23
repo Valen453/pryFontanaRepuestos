@@ -237,16 +237,7 @@
             gbMostrar.TabIndex = 9;
             gbMostrar.TabStop = false;
             gbMostrar.Text = "Mostrar";
-            // 
-            // btnBuscar
-            // 
-            btnBuscar.Location = new Point(199, 337);
-            btnBuscar.Name = "btnBuscar";
-            btnBuscar.Size = new Size(75, 23);
-            btnBuscar.TabIndex = 9;
-            btnBuscar.Text = "Buscar";
-            btnBuscar.UseVisualStyleBackColor = true;
-            btnBuscar.Click += btnBuscar_Click;
+ 
             // 
             // lstMostrar
             // 
