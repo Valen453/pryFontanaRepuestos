@@ -30,55 +30,58 @@
         {
             cboMarca = new ComboBox();
             cboOrigen = new ComboBox();
-            numId = new NumericUpDown();
             lblMarca = new Label();
             lblOrigen = new Label();
-            lblCantidad = new Label();
+            lblCodigo = new Label();
             lblPrecio = new Label();
             lblDescripcion = new Label();
             gbCarga = new GroupBox();
+            txtCodigo = new TextBox();
+            btnCarga = new Button();
             mtxtPrecio = new MaskedTextBox();
             rtbDescripcion = new RichTextBox();
-            btnCargar = new Button();
             btnLimpiar = new Button();
-            ((System.ComponentModel.ISupportInitialize)numId).BeginInit();
+            tbPrincipal = new TabControl();
+            tbPagCargar = new TabPage();
+            tbPagMostrar = new TabPage();
+            gbMostrar = new GroupBox();
+            btnBuscar = new Button();
+            lstMostrar = new ListBox();
+            cboMarcaMostrar = new ComboBox();
+            rbNacional = new RadioButton();
+            rbInternacional = new RadioButton();
+            lblMarcaMostrar = new Label();
             gbCarga.SuspendLayout();
+            tbPrincipal.SuspendLayout();
+            tbPagCargar.SuspendLayout();
+            tbPagMostrar.SuspendLayout();
+            gbMostrar.SuspendLayout();
             SuspendLayout();
             // 
             // cboMarca
             // 
+            cboMarca.DropDownStyle = ComboBoxStyle.DropDownList;
             cboMarca.FormattingEnabled = true;
-            cboMarca.Items.AddRange(new object[] { "P", "F", "R" });
-            cboMarca.Location = new Point(6, 48);
+            cboMarca.Location = new Point(12, 46);
             cboMarca.Name = "cboMarca";
-            cboMarca.Size = new Size(55, 23);
+            cboMarca.Size = new Size(111, 23);
             cboMarca.TabIndex = 0;
             cboMarca.SelectedIndexChanged += cboMarca_SelectedIndexChanged;
             // 
             // cboOrigen
             // 
+            cboOrigen.DropDownStyle = ComboBoxStyle.DropDownList;
             cboOrigen.FormattingEnabled = true;
-            cboOrigen.Items.AddRange(new object[] { "N", "I" });
-            cboOrigen.Location = new Point(97, 47);
+            cboOrigen.Location = new Point(168, 47);
             cboOrigen.Name = "cboOrigen";
-            cboOrigen.Size = new Size(55, 23);
+            cboOrigen.Size = new Size(136, 23);
             cboOrigen.TabIndex = 1;
             cboOrigen.SelectedIndexChanged += cboOrigen_SelectedIndexChanged;
-            // 
-            // numId
-            // 
-            numId.Location = new Point(187, 48);
-            numId.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
-            numId.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numId.Name = "numId";
-            numId.Size = new Size(69, 23);
-            numId.TabIndex = 2;
-            numId.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // lblMarca
             // 
             lblMarca.AutoSize = true;
-            lblMarca.Location = new Point(6, 19);
+            lblMarca.Location = new Point(12, 19);
             lblMarca.Name = "lblMarca";
             lblMarca.Size = new Size(40, 15);
             lblMarca.TabIndex = 5;
@@ -87,25 +90,25 @@
             // lblOrigen
             // 
             lblOrigen.AutoSize = true;
-            lblOrigen.Location = new Point(97, 19);
+            lblOrigen.Location = new Point(168, 19);
             lblOrigen.Name = "lblOrigen";
             lblOrigen.Size = new Size(43, 15);
             lblOrigen.TabIndex = 6;
             lblOrigen.Text = "Origen";
             // 
-            // lblCantidad
+            // lblCodigo
             // 
-            lblCantidad.AutoSize = true;
-            lblCantidad.Location = new Point(187, 19);
-            lblCantidad.Name = "lblCantidad";
-            lblCantidad.Size = new Size(55, 15);
-            lblCantidad.TabIndex = 7;
-            lblCantidad.Text = "Cantidad";
+            lblCodigo.AutoSize = true;
+            lblCodigo.Location = new Point(12, 104);
+            lblCodigo.Name = "lblCodigo";
+            lblCodigo.Size = new Size(46, 15);
+            lblCodigo.TabIndex = 7;
+            lblCodigo.Text = "Código";
             // 
             // lblPrecio
             // 
             lblPrecio.AutoSize = true;
-            lblPrecio.Location = new Point(282, 19);
+            lblPrecio.Location = new Point(168, 104);
             lblPrecio.Name = "lblPrecio";
             lblPrecio.Size = new Size(40, 15);
             lblPrecio.TabIndex = 8;
@@ -114,7 +117,7 @@
             // lblDescripcion
             // 
             lblDescripcion.AutoSize = true;
-            lblDescripcion.Location = new Point(415, 19);
+            lblDescripcion.Location = new Point(13, 188);
             lblDescripcion.Name = "lblDescripcion";
             lblDescripcion.RightToLeft = RightToLeft.No;
             lblDescripcion.Size = new Size(69, 15);
@@ -123,55 +126,64 @@
             // 
             // gbCarga
             // 
+            gbCarga.Controls.Add(txtCodigo);
+            gbCarga.Controls.Add(btnCarga);
             gbCarga.Controls.Add(mtxtPrecio);
             gbCarga.Controls.Add(rtbDescripcion);
             gbCarga.Controls.Add(lblDescripcion);
-            gbCarga.Controls.Add(btnCargar);
             gbCarga.Controls.Add(btnLimpiar);
             gbCarga.Controls.Add(cboMarca);
             gbCarga.Controls.Add(lblMarca);
             gbCarga.Controls.Add(lblPrecio);
-            gbCarga.Controls.Add(numId);
-            gbCarga.Controls.Add(lblCantidad);
+            gbCarga.Controls.Add(lblCodigo);
             gbCarga.Controls.Add(cboOrigen);
             gbCarga.Controls.Add(lblOrigen);
-            gbCarga.Location = new Point(12, 12);
+            gbCarga.Location = new Point(18, 18);
             gbCarga.Name = "gbCarga";
-            gbCarga.Size = new Size(733, 156);
+            gbCarga.Size = new Size(326, 350);
             gbCarga.TabIndex = 10;
             gbCarga.TabStop = false;
             gbCarga.Text = "Cargar";
             // 
+            // txtCodigo
+            // 
+            txtCodigo.Location = new Point(13, 133);
+            txtCodigo.Name = "txtCodigo";
+            txtCodigo.Size = new Size(100, 23);
+            txtCodigo.TabIndex = 15;
+            txtCodigo.TextChanged += txtCodigo_TextChanged;
+            txtCodigo.KeyPress += txtCodigo_KeyPress;
+            // 
+            // btnCarga
+            // 
+            btnCarga.Location = new Point(148, 310);
+            btnCarga.Name = "btnCarga";
+            btnCarga.Size = new Size(75, 23);
+            btnCarga.TabIndex = 14;
+            btnCarga.Text = "Cargar";
+            btnCarga.UseVisualStyleBackColor = true;
+            btnCarga.Click += btnCarga_Click;
+            // 
             // mtxtPrecio
             // 
-            mtxtPrecio.Location = new Point(282, 48);
+            mtxtPrecio.Location = new Point(168, 133);
             mtxtPrecio.Mask = "999.99";
             mtxtPrecio.Name = "mtxtPrecio";
-            mtxtPrecio.Size = new Size(100, 23);
+            mtxtPrecio.Size = new Size(136, 23);
             mtxtPrecio.TabIndex = 13;
             // 
             // rtbDescripcion
             // 
-            rtbDescripcion.Location = new Point(415, 48);
+            rtbDescripcion.Location = new Point(13, 206);
             rtbDescripcion.MaxLength = 50;
             rtbDescripcion.Name = "rtbDescripcion";
-            rtbDescripcion.Size = new Size(291, 23);
+            rtbDescripcion.Size = new Size(291, 98);
             rtbDescripcion.TabIndex = 12;
             rtbDescripcion.Text = "";
             // 
-            // btnCargar
-            // 
-            btnCargar.Location = new Point(631, 86);
-            btnCargar.Name = "btnCargar";
-            btnCargar.Size = new Size(75, 23);
-            btnCargar.TabIndex = 10;
-            btnCargar.Text = "Cargar";
-            btnCargar.UseVisualStyleBackColor = true;
-            btnCargar.Click += btnCargar_Click;
-            // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(541, 86);
+            btnLimpiar.Location = new Point(229, 310);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(75, 23);
             btnLimpiar.TabIndex = 9;
@@ -179,17 +191,128 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
+            // tbPrincipal
+            // 
+            tbPrincipal.Controls.Add(tbPagCargar);
+            tbPrincipal.Controls.Add(tbPagMostrar);
+            tbPrincipal.Location = new Point(22, 12);
+            tbPrincipal.Name = "tbPrincipal";
+            tbPrincipal.SelectedIndex = 0;
+            tbPrincipal.Size = new Size(374, 426);
+            tbPrincipal.TabIndex = 11;
+            // 
+            // tbPagCargar
+            // 
+            tbPagCargar.Controls.Add(gbCarga);
+            tbPagCargar.Location = new Point(4, 24);
+            tbPagCargar.Name = "tbPagCargar";
+            tbPagCargar.Padding = new Padding(3);
+            tbPagCargar.Size = new Size(366, 398);
+            tbPagCargar.TabIndex = 0;
+            tbPagCargar.Text = "Cargar";
+            tbPagCargar.UseVisualStyleBackColor = true;
+            // 
+            // tbPagMostrar
+            // 
+            tbPagMostrar.Controls.Add(gbMostrar);
+            tbPagMostrar.Location = new Point(4, 24);
+            tbPagMostrar.Name = "tbPagMostrar";
+            tbPagMostrar.Padding = new Padding(3);
+            tbPagMostrar.Size = new Size(366, 398);
+            tbPagMostrar.TabIndex = 1;
+            tbPagMostrar.Text = "Mostrar";
+            tbPagMostrar.UseVisualStyleBackColor = true;
+            // 
+            // gbMostrar
+            // 
+            gbMostrar.Controls.Add(btnBuscar);
+            gbMostrar.Controls.Add(lstMostrar);
+            gbMostrar.Controls.Add(cboMarcaMostrar);
+            gbMostrar.Controls.Add(rbNacional);
+            gbMostrar.Controls.Add(rbInternacional);
+            gbMostrar.Controls.Add(lblMarcaMostrar);
+            gbMostrar.Location = new Point(6, 6);
+            gbMostrar.Name = "gbMostrar";
+            gbMostrar.Size = new Size(342, 375);
+            gbMostrar.TabIndex = 9;
+            gbMostrar.TabStop = false;
+            gbMostrar.Text = "Mostrar";
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Location = new Point(199, 337);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(75, 23);
+            btnBuscar.TabIndex = 9;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
+            // 
+            // lstMostrar
+            // 
+            lstMostrar.FormattingEnabled = true;
+            lstMostrar.ItemHeight = 15;
+            lstMostrar.Location = new Point(35, 154);
+            lstMostrar.Name = "lstMostrar";
+            lstMostrar.Size = new Size(239, 154);
+            lstMostrar.TabIndex = 8;
+            // 
+            // cboMarcaMostrar
+            // 
+            cboMarcaMostrar.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboMarcaMostrar.FormattingEnabled = true;
+            cboMarcaMostrar.Location = new Point(35, 52);
+            cboMarcaMostrar.Name = "cboMarcaMostrar";
+            cboMarcaMostrar.Size = new Size(121, 23);
+            cboMarcaMostrar.TabIndex = 0;
+            // 
+            // rbNacional
+            // 
+            rbNacional.AutoSize = true;
+            rbNacional.Location = new Point(35, 103);
+            rbNacional.Name = "rbNacional";
+            rbNacional.Size = new Size(72, 19);
+            rbNacional.TabIndex = 3;
+            rbNacional.TabStop = true;
+            rbNacional.Text = "Nacional";
+            rbNacional.UseVisualStyleBackColor = true;
+            // 
+            // rbInternacional
+            // 
+            rbInternacional.AutoSize = true;
+            rbInternacional.Location = new Point(181, 103);
+            rbInternacional.Name = "rbInternacional";
+            rbInternacional.Size = new Size(81, 19);
+            rbInternacional.TabIndex = 4;
+            rbInternacional.TabStop = true;
+            rbInternacional.Text = "Importado";
+            rbInternacional.UseVisualStyleBackColor = true;
+            // 
+            // lblMarcaMostrar
+            // 
+            lblMarcaMostrar.AutoSize = true;
+            lblMarcaMostrar.Location = new Point(35, 19);
+            lblMarcaMostrar.Name = "lblMarcaMostrar";
+            lblMarcaMostrar.Size = new Size(40, 15);
+            lblMarcaMostrar.TabIndex = 5;
+            lblMarcaMostrar.Text = "Marca";
+            // 
             // frmRepuestos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(757, 450);
-            Controls.Add(gbCarga);
+            ClientSize = new Size(413, 450);
+            Controls.Add(tbPrincipal);
             Name = "frmRepuestos";
             Text = "Repuestos";
-            ((System.ComponentModel.ISupportInitialize)numId).EndInit();
+            Load += frmRepuestos_Load;
             gbCarga.ResumeLayout(false);
             gbCarga.PerformLayout();
+            tbPrincipal.ResumeLayout(false);
+            tbPagCargar.ResumeLayout(false);
+            tbPagMostrar.ResumeLayout(false);
+            gbMostrar.ResumeLayout(false);
+            gbMostrar.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -201,13 +324,24 @@
         private TextBox mtbPrecio;
         private Label lblMarca;
         private Label lblOrigen;
-        private Label lblCantidad;
+        private Label lblCodigo;
         private Label lblPrecio;
         private Label lblDescripcion;
         private GroupBox gbCarga;
         private Button btnLimpiar;
-        private Button btnCargar;
         private RichTextBox rtbDescripcion;
         private MaskedTextBox mtxtPrecio;
+        private TabControl tbPrincipal;
+        private TabPage tbPagCargar;
+        private TabPage tbPagMostrar;
+        private ComboBox cboMarcaMostrar;
+        private GroupBox gbMostrar;
+        private ListBox lstMostrar;
+        private RadioButton rbNacional;
+        private RadioButton rbInternacional;
+        private Label lblMarcaMostrar;
+        private Button btnBuscar;
+        private Button btnCarga;
+        private TextBox txtCodigo;
     }
 }
