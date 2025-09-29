@@ -92,10 +92,28 @@ namespace pryFontanaRepuestos
             {
                 vecMarca[indice] = cboMarca.Text;
                 vecOrigen[indice] = cboOrigen.Text;
-                vecPrecio[indice] = mtbPrecio.Text;
+                vecPrecio[indice] = mtxtPrecio.Text;
                 vecIdRepuesto[indice] = txtCodigo.Text;
                 vecDescripcion[indice] = rtbDescripcion.Text;
                 indice++;
+            }
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+            recorrer = 0;
+            lstMostrar.Items.Clear();
+            while (recorrer <= indice)
+            {
+                if (vecMarca[recorrer] == cboMarcaMostrar.Text && rbInternacional.Checked && vecOrigen[recorrer] == "I (Internacional)")
+                {
+                        lstMostrar.Items.Add(vecPrecio[recorrer] + vecIdRepuesto[recorrer] + vecDescripcion[indice] + "\n");
+                }
+                if (vecMarca[recorrer] == cboMarcaMostrar.Text && rbNacional.Checked && vecOrigen[recorrer] == "N (Nacional)")
+                {
+                    lstMostrar.Items.Add(vecPrecio[recorrer] + vecIdRepuesto[recorrer] + vecDescripcion[indice] + "\n");
+                }
+                recorrer++;
             }
         }
     }
