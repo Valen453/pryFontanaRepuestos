@@ -156,6 +156,7 @@
             // 
             // btnCarga
             // 
+            btnCarga.Enabled = false;
             btnCarga.Location = new Point(148, 310);
             btnCarga.Name = "btnCarga";
             btnCarga.Size = new Size(75, 23);
@@ -171,6 +172,7 @@
             mtxtPrecio.Name = "mtxtPrecio";
             mtxtPrecio.Size = new Size(136, 23);
             mtxtPrecio.TabIndex = 13;
+            mtxtPrecio.TextChanged += mtxtPrecio_TextChanged;
             // 
             // rtbDescripcion
             // 
@@ -180,6 +182,7 @@
             rtbDescripcion.Size = new Size(291, 98);
             rtbDescripcion.TabIndex = 12;
             rtbDescripcion.Text = "";
+            rtbDescripcion.TextChanged += rtbDescripcion_TextChanged;
             // 
             // btnLimpiar
             // 
@@ -237,7 +240,16 @@
             gbMostrar.TabIndex = 9;
             gbMostrar.TabStop = false;
             gbMostrar.Text = "Mostrar";
- 
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Enabled = false;
+            btnBuscar.Location = new Point(234, 335);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(75, 23);
+            btnBuscar.TabIndex = 0;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.Click += btnBuscar_Click;
             // 
             // lstMostrar
             // 
@@ -245,17 +257,18 @@
             lstMostrar.ItemHeight = 15;
             lstMostrar.Location = new Point(35, 154);
             lstMostrar.Name = "lstMostrar";
-            lstMostrar.Size = new Size(239, 154);
+            lstMostrar.Size = new Size(274, 154);
             lstMostrar.TabIndex = 8;
             // 
             // cboMarcaMostrar
             // 
             cboMarcaMostrar.DropDownStyle = ComboBoxStyle.DropDownList;
             cboMarcaMostrar.FormattingEnabled = true;
-            cboMarcaMostrar.Location = new Point(35, 52);
+            cboMarcaMostrar.Location = new Point(35, 48);
             cboMarcaMostrar.Name = "cboMarcaMostrar";
             cboMarcaMostrar.Size = new Size(121, 23);
             cboMarcaMostrar.TabIndex = 0;
+            cboMarcaMostrar.SelectedIndexChanged += cboMarcaMostrar_SelectedIndexChanged;
             // 
             // rbNacional
             // 
@@ -267,22 +280,24 @@
             rbNacional.TabStop = true;
             rbNacional.Text = "Nacional";
             rbNacional.UseVisualStyleBackColor = true;
+            rbNacional.CheckedChanged += rbNacional_CheckedChanged;
             // 
             // rbInternacional
             // 
             rbInternacional.AutoSize = true;
-            rbInternacional.Location = new Point(181, 103);
+            rbInternacional.Location = new Point(228, 103);
             rbInternacional.Name = "rbInternacional";
             rbInternacional.Size = new Size(81, 19);
             rbInternacional.TabIndex = 4;
             rbInternacional.TabStop = true;
             rbInternacional.Text = "Importado";
             rbInternacional.UseVisualStyleBackColor = true;
+            rbInternacional.CheckedChanged += rbInternacional_CheckedChanged;
             // 
             // lblMarcaMostrar
             // 
             lblMarcaMostrar.AutoSize = true;
-            lblMarcaMostrar.Location = new Point(35, 19);
+            lblMarcaMostrar.Location = new Point(35, 30);
             lblMarcaMostrar.Name = "lblMarcaMostrar";
             lblMarcaMostrar.Size = new Size(40, 15);
             lblMarcaMostrar.TabIndex = 5;

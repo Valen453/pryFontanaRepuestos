@@ -18,24 +18,22 @@ namespace pryFontanaRepuestos
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
-
+            mtxtPrecio.Text = "";
+            cboMarca.SelectedIndex = -1;
+            cboOrigen.SelectedIndex = -1;
+            txtCodigo.Text = "";
+            rtbDescripcion.Text = "";
+            cboMarca.Focus();
         }
 
         private void cboMarca_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cboMarca.SelectedIndex != -1)
-            {
-                cboOrigen.Enabled = true;
-            }
-            else
-            {
-                cboOrigen.Enabled = false;
-            }
+            verificar_cargar();
         }
 
         private void cboOrigen_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            verificar_cargar();
         }
 
         private void frmRepuestos_Load(object sender, EventArgs e)
@@ -58,7 +56,7 @@ namespace pryFontanaRepuestos
 
         private void txtCodigo_TextChanged(object sender, EventArgs e)
         {
-
+            verificar_cargar();
         }
 
         private void txtCodigo_KeyPress(object sender, KeyPressEventArgs e)
@@ -80,6 +78,7 @@ namespace pryFontanaRepuestos
                 if (vecIdRepuesto[recorrer] == txtCodigo.Text)
                 {
                     MessageBox.Show("Ya se encuentra el Id dentro de los datos");
+
                     cargar = false;
                 }
                 else
@@ -92,11 +91,90 @@ namespace pryFontanaRepuestos
             {
                 vecMarca[indice] = cboMarca.Text;
                 vecOrigen[indice] = cboOrigen.Text;
-                vecPrecio[indice] = mtbPrecio.Text;
+                vecPrecio[indice] = mtxtPrecio.Text;
                 vecIdRepuesto[indice] = txtCodigo.Text;
                 vecDescripcion[indice] = rtbDescripcion.Text;
                 indice++;
+                mtxtPrecio.Text = "";
+                cboMarca.SelectedIndex = -1;
+                cboOrigen.SelectedIndex = -1;
+                txtCodigo.Text = "";
+                rtbDescripcion.Text = "";
+                cboMarca.Focus();
             }
+
+
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+            recorrer = 0;
+            lstMostrar.Items.Clear();
+            while (recorrer <= indice)
+            {
+                if (vecMarca[recorrer] == cboMarcaMostrar.Text && rbInternacional.Checked && vecOrigen[recorrer] == "I (Internacional)")
+                {
+                    lstMostrar.Items.Add("ID: " +vecIdRepuesto[recorrer] + "Precio: " + vecPrecio[recorrer] + "Descripción: " + vecDescripcion[recorrer] + "\n");
+                }
+                if (vecMarca[recorrer] == cboMarcaMostrar.Text && rbNacional.Checked && vecOrigen[recorrer] == "N (Nacional)")
+                {
+                    lstMostrar.Items.Add("ID: " + vecIdRepuesto[recorrer] + " Precio: " + vecPrecio[recorrer] + " Descripción: " + vecDescripcion[recorrer] + "\n");
+                }
+                recorrer++;
+            }
+            cboMarcaMostrar.SelectedIndex = -1;
+
+        }
+
+        private void verificar_cargar()
+        {
+            if (cboMarca.SelectedIndex != -1 && cboOrigen.SelectedIndex != -1 &&
+            txtCodigo.Text != "" && mtxtPrecio.TextLength == 6 && rtbDescripcion.Text != "")
+            {
+                btnCarga.Enabled = true;
+            }
+            else
+            {
+                btnCarga.Enabled = false;
+            }
+        }
+
+        private void verificar_buscar()
+        {
+            if ((rbInternacional.Checked || rbNacional.Checked) && cboMarcaMostrar.SelectedIndex != -1)
+            {
+                btnBuscar.Enabled = true;
+            }
+            else
+            {
+                btnBuscar.Enabled = false;
+            }
+
+        }
+
+        private void mtxtPrecio_TextChanged(object sender, EventArgs e)
+        {
+            verificar_cargar();
+        }
+
+        private void rtbDescripcion_TextChanged(object sender, EventArgs e)
+        {
+            verificar_cargar();
+        }
+
+        private void cboMarcaMostrar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            verificar_buscar();
+        }
+
+        private void rbNacional_CheckedChanged(object sender, EventArgs e)
+        {
+            verificar_buscar();
+        }
+
+        private void rbInternacional_CheckedChanged(object sender, EventArgs e)
+        {
+            verificar_buscar();
         }
     }
 }
