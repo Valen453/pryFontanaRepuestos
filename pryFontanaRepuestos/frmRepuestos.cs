@@ -135,7 +135,7 @@ namespace pryFontanaRepuestos
         private void verificar_cargar()
         {
             if (cboMarca.SelectedIndex != -1 && cboOrigen.SelectedIndex != -1 &&
-            txtCodigo.Text != "" && mtxtPrecio.TextLength == 6 && rtbDescripcion.Text != "")
+            txtCodigo.Text != "" && mtxtPrecio.TextLength == 6 && rtbDescripcion.Text != "" && mtxtPrecio.Text != "")
             {
                 btnCarga.Enabled = true;
             }
