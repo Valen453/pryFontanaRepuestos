@@ -150,7 +150,7 @@
             txtCodigo.Location = new Point(13, 133);
             txtCodigo.Name = "txtCodigo";
             txtCodigo.Size = new Size(100, 23);
-            txtCodigo.TabIndex = 15;
+            txtCodigo.TabIndex = 2;
             txtCodigo.TextChanged += txtCodigo_TextChanged;
             txtCodigo.KeyPress += txtCodigo_KeyPress;
             // 
@@ -160,7 +160,7 @@
             btnCarga.Location = new Point(148, 310);
             btnCarga.Name = "btnCarga";
             btnCarga.Size = new Size(75, 23);
-            btnCarga.TabIndex = 14;
+            btnCarga.TabIndex = 5;
             btnCarga.Text = "Cargar";
             btnCarga.UseVisualStyleBackColor = true;
             btnCarga.Click += btnCarga_Click;
@@ -171,7 +171,7 @@
             mtxtPrecio.Mask = "999.99";
             mtxtPrecio.Name = "mtxtPrecio";
             mtxtPrecio.Size = new Size(136, 23);
-            mtxtPrecio.TabIndex = 13;
+            mtxtPrecio.TabIndex = 3;
             mtxtPrecio.TextChanged += mtxtPrecio_TextChanged;
             // 
             // rtbDescripcion
@@ -189,7 +189,7 @@
             btnLimpiar.Location = new Point(229, 310);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(75, 23);
-            btnLimpiar.TabIndex = 9;
+            btnLimpiar.TabIndex = 4;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;

@@ -2,11 +2,17 @@ namespace pryFontanaRepuestos
 {
     public partial class frmRepuestos : Form
     {
-        string[] vecMarca = new string[100];
-        string[] vecOrigen = new string[100];
-        string[] vecPrecio = new string[100];
-        string[] vecIdRepuesto = new string[100];
-        string[] vecDescripcion = new string[100];
+
+        struct datoRepuesto{
+            public string Marca;
+            public string Origen;
+            public string Precio;
+            public string IdRepuesto;
+            public string Descripcion;
+        }
+
+        datoRepuesto[] vecRepuesto = new datoRepuesto[100];
+        
         int indice = 0;
         int recorrer = 0;
         bool cargar = false;
@@ -75,7 +81,7 @@ namespace pryFontanaRepuestos
             recorrer = 0;
             while (recorrer <= indice && cargar == true)
             {
-                if (vecIdRepuesto[recorrer] == txtCodigo.Text)
+                if (vecRepuesto[recorrer].IdRepuesto == txtCodigo.Text)
                 {
                     MessageBox.Show("Ya se encuentra el Id dentro de los datos");
 
@@ -89,11 +95,11 @@ namespace pryFontanaRepuestos
             }
             if (cargar)
             {
-                vecMarca[indice] = cboMarca.Text;
-                vecOrigen[indice] = cboOrigen.Text;
-                vecPrecio[indice] = mtxtPrecio.Text;
-                vecIdRepuesto[indice] = txtCodigo.Text;
-                vecDescripcion[indice] = rtbDescripcion.Text;
+                vecRepuesto[indice].Marca = cboMarca.Text;
+                vecRepuesto[indice].Origen = cboOrigen.Text;
+                vecRepuesto[indice].Precio = mtxtPrecio.Text;
+                vecRepuesto[indice].IdRepuesto = txtCodigo.Text;
+                vecRepuesto[indice].Descripcion = rtbDescripcion.Text;
                 indice++;
                 mtxtPrecio.Text = "";
                 cboMarca.SelectedIndex = -1;
@@ -112,13 +118,13 @@ namespace pryFontanaRepuestos
             lstMostrar.Items.Clear();
             while (recorrer <= indice)
             {
-                if (vecMarca[recorrer] == cboMarcaMostrar.Text && rbInternacional.Checked && vecOrigen[recorrer] == "I (Internacional)")
+                if (vecRepuesto[recorrer].Marca == cboMarcaMostrar.Text && rbInternacional.Checked && vecRepuesto[recorrer].Origen == "I (Internacional)")
                 {
-                    lstMostrar.Items.Add("ID: " +vecIdRepuesto[recorrer] + "Precio: " + vecPrecio[recorrer] + "Descripción: " + vecDescripcion[recorrer] + "\n");
+                    lstMostrar.Items.Add("ID: " + vecRepuesto[recorrer].IdRepuesto + "Precio: " + vecRepuesto[recorrer].Precio + "Descripción: " + vecRepuesto[recorrer].Descripcion);
                 }
-                if (vecMarca[recorrer] == cboMarcaMostrar.Text && rbNacional.Checked && vecOrigen[recorrer] == "N (Nacional)")
+                if (vecRepuesto[indice].Marca == cboMarcaMostrar.Text && rbNacional.Checked && vecRepuesto[recorrer].Origen == "N (Nacional)")
                 {
-                    lstMostrar.Items.Add("ID: " + vecIdRepuesto[recorrer] + " Precio: " + vecPrecio[recorrer] + " Descripción: " + vecDescripcion[recorrer] + "\n");
+                    lstMostrar.Items.Add("ID: " + vecRepuesto[recorrer].IdRepuesto + " Precio: " + vecRepuesto[recorrer].Precio + " Descripción: " + vecRepuesto[recorrer].Descripcion);
                 }
                 recorrer++;
             }
